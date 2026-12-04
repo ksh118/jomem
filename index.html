@@ -33,10 +33,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>
 (function () {
-  /* TVING 스타일: 기본은 다크, 사용자가 직접 고른 테마가 있으면 그것을 사용 */
+  /* 기본은 무조건 다크. 예전에 저장된 값은 무시하고,
+     사용자가 테마 버튼을 직접 눌러 고른 값(jomim-theme-choice)만 다음 방문부터 사용 */
   var t = 'dark';
   try {
-    var saved = localStorage.getItem('jomim-theme');
+    var saved = localStorage.getItem('jomim-theme-choice');
     if (saved === 'dark' || saved === 'light') t = saved;
   } catch (e) {}
   document.documentElement.setAttribute('data-theme', t);
@@ -1091,8 +1092,8 @@ function toggleTheme() {
   const t = dark ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', t);
   try {
-    localStorage.setItem('jomim-theme', t);
-    localStorage.setItem('jomim-theme-sys', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    localStorage.setItem('jomim-theme-choice', t);   /* 직접 누른 선택만 저장 */
+    localStorage.setItem('jomim-theme', t);          /* 다른 페이지 호환용 */
   } catch (e) {}
   updateIcon(t);
 }
@@ -3181,6 +3182,21 @@ html.tv-home.tv-off body::before{opacity:0}
 .tv-hero.is-shut .tv-stage{transform:translateY(-22px) scale(.96)}
 .tv-hero.is-shut .tv-dots{transform:translateY(-22px)}
 @media (prefers-reduced-motion:reduce){.tv-hero.is-anim,.tv-hero.is-anim.is-opening,.tv-hero .tv-stage,.tv-hero .tv-dots{transition:none}}
+
+/* ── 게임 룰 카드: 살짝 작게 ── */
+#pg-home .tv-box.tv-games .game-grid{gap:16px 10px}
+#pg-home .tv-box.tv-games .game-grid .game-btn{gap:8px}
+#pg-home .tv-box.tv-games .gb-cover{aspect-ratio:2/1;border-radius:10px}
+#pg-home .tv-box.tv-games .gb-mark svg{width:clamp(24px,19%,36px)}
+#pg-home .tv-box.tv-games .gb-mark img{width:clamp(28px,22%,44px)}
+#pg-home .tv-box.tv-games .game-label{font-size:14.5px}
+#pg-home .tv-box.tv-games .game-sub{font-size:12.5px}
+@media (min-width:768px){
+  #pg-home .tv-box.tv-games .game-grid{gap:22px 14px}
+  #pg-home .tv-box.tv-games .gb-cover{aspect-ratio:12/5;border-radius:12px}
+  #pg-home .tv-box.tv-games .gb-mark svg{width:clamp(28px,13%,40px)}
+  #pg-home .tv-box.tv-games .game-label{font-size:15px}
+}
 </style>
 <script id="tving-ui-js">
 (function () {
@@ -3197,7 +3213,7 @@ html.tv-home.tv-off body::before{opacity:0}
   };
   var SHOW = ['city', 'horror', 'catch'];  // 배너에 보일 게임 (순서대로)
   var START_ID = 'city';      // 처음에 가운데 보일 게임
-  var AUTOPLAY_MS = 5000;     // 자동으로 넘어가는 간격
+  var AUTOPLAY_MS = 3000;     // 자동으로 넘어가는 간격 (3초)
 
   var $ = function (id) { return document.getElementById(id); };
   var hero = $('tvHero'), stage = $('tvStage'), track = $('tvTrack'), dotsEl = $('tvDots');
