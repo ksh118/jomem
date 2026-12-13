@@ -439,7 +439,44 @@ nav{
 @media(max-width:560px){.ft-top{flex-direction:column;align-items:flex-start}.ft-right{align-items:flex-start}}
 body.admin-preview .site-footer{display:none!important}
 </style>
-<style>body.admin-preview{min-width:0!important;overflow-x:hidden!important}body.admin-preview nav,body.admin-preview #tabBar,body.admin-preview .admin-tool-link,body.admin-preview #fbBtn,body.admin-preview #fbBubble,body.admin-preview #helpBtn,body.admin-preview #birthdayBtn{display:none!important}body.admin-preview #loading-screen{display:none!important}body.admin-preview #app{min-height:0!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important}body.admin-preview .page:not(.active){display:none!important}body.admin-preview .page.active{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;inset:auto!important;transform:none!important;pointer-events:auto!important}body.admin-preview-home #pg-home .home-profile,body.admin-preview-home #pg-home .home-divider,body.admin-preview-home #pg-home .home-body>:not(.home-section:last-child){display:none!important}body.admin-preview-home #pg-home .home-body{padding:0!important;max-width:none!important;margin:0!important}body.admin-preview-home #pg-home .home-section:last-child{margin:0!important;padding:0!important}body.admin-preview-home #pg-home .home-section-label{margin:0 0 9px!important}body.admin-preview-home #pg-home .game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}body.admin-preview-home #pg-home .game-btn{min-height:68px!important;padding:10px!important}</style></head>
+<style>body.admin-preview{min-width:0!important;overflow-x:hidden!important}body.admin-preview nav,body.admin-preview #tabBar,body.admin-preview .admin-tool-link,body.admin-preview #fbBtn,body.admin-preview #fbBubble,body.admin-preview #helpBtn,body.admin-preview #birthdayBtn{display:none!important}body.admin-preview #loading-screen{display:none!important}body.admin-preview #app{min-height:0!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important}body.admin-preview .page:not(.active){display:none!important}body.admin-preview .page.active{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;inset:auto!important;transform:none!important;pointer-events:auto!important}body.admin-preview-home #pg-home .home-profile,body.admin-preview-home #pg-home .home-divider,body.admin-preview-home #pg-home .home-body>:not(.home-section:last-child){display:none!important}body.admin-preview-home #pg-home .home-body{padding:0!important;max-width:none!important;margin:0!important}body.admin-preview-home #pg-home .home-section:last-child{margin:0!important;padding:0!important}body.admin-preview-home #pg-home .home-section-label{margin:0 0 9px!important}body.admin-preview-home #pg-home .game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}body.admin-preview-home #pg-home .game-btn{min-height:68px!important;padding:10px!important}</style><style id="snowFxStyle">
+/* ❄ 크리스마스 눈 효과 (켜기/끄기: 상단 눈송이 버튼) */
+.snow-btn{position:relative;flex-shrink:0;margin-left:auto;margin-right:8px;width:44px;height:44px;padding:0;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text);font:inherit;
+  border:1px solid var(--border2);background:color-mix(in srgb,var(--surface) 72%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .2s,transform .18s}
+.snow-btn:hover{background:color-mix(in srgb,var(--text) 10%,var(--surface))}
+.snow-btn:active{transform:scale(.94)}
+.snow-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.snow-btn>svg{width:17px;height:17px;overflow:visible}
+.snow-btn .sb-slash{opacity:0;transition:opacity .2s}
+.snow-btn[aria-pressed="false"] .sb-flake{opacity:.45}
+.snow-btn[aria-pressed="false"] .sb-slash{opacity:1}
+@media (max-width:400px){.snow-btn{width:40px;height:40px;margin-right:6px}.nav-title{overflow:hidden;text-overflow:ellipsis;min-width:0}}
+#snowFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9400;opacity:0;transition:opacity .8s ease}
+.snow-sheet-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .8s ease}
+html.snow-on #snowFx,html.snow-on .snow-sheet-fx{opacity:1}
+svg.snow-cap.snow-cap{position:absolute!important;z-index:3!important;pointer-events:none!important;overflow:visible;margin:0;padding:0;border:0;max-width:none;opacity:0;transition:opacity .7s ease,filter .5s ease;animation:snowCapIn .9s ease backwards;filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.45))}
+svg.snow-cap.snow-cap.sc-now{animation:none}
+html.snow-on svg.snow-cap.snow-cap{opacity:1}
+[data-theme="light"] svg.snow-cap.snow-cap{filter:drop-shadow(0 1px 1.4px rgba(40,70,110,.32))}
+@keyframes snowCapIn{from{opacity:0}}
+svg.snow-cap .sc-snow{transition:opacity .5s ease}
+/* 로딩 스켈레톤 동안: 흰 눈 대신 눈 모양 스켈레톤 조각(페이지 스켈레톤과 같은 색·반짝임) → 로딩 끝나면 흰 눈으로 */
+html.snow-skel.sk-loading svg.snow-cap.snow-cap{filter:none}
+html.snow-skel.sk-loading svg.snow-cap .sc-snow{opacity:0}
+span.snow-sk.snow-sk{position:absolute!important;display:block!important;left:0;top:0;width:0;height:0;clip-path:polygon(0 0,0 0,0 0);margin:0!important;padding:0!important;border:0!important;
+  pointer-events:none!important;z-index:3!important;visibility:visible!important;opacity:0;transition:opacity .5s ease;
+  background-color:var(--skSnow,var(--skBase));background-image:var(--skBand,none);background-repeat:no-repeat;background-size:600px 100%;background-position:-520px 0;
+  animation:2.4s linear infinite both var(--skAnim,none)}
+html.snow-on.sk-loading span.snow-sk.snow-sk{opacity:1;transition:none}
+.snow-pos{position:relative}
+.snow-bfc{display:flow-root}
+.snow-clip{overflow:visible!important;clip-path:inset(-40px 0 0 0 round 0 0 var(--snow-r,16px) var(--snow-r,16px))}
+.snow-layer{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
+@media print{#snowFx,.snow-sheet-fx,.snow-cap,.snow-sk,.snow-layer{display:none!important}}
+</style>
+</head>
 
 <style>
 :root{--skBase:rgba(0,0,0,.06);--skHi:rgba(255,255,255,.85);--skHi2:rgba(255,255,255,.36);--skCard:#ececee;--skBar:rgba(0,0,0,.07);--skSide:#f6f6f7;--skLine:rgba(0,0,0,.06)}
@@ -1499,6 +1536,9 @@ html.tv-home.tv-off body::before{opacity:0}
 <img class="nav-avatar" src="./youtube1.jpg" alt="조밈로고">
     <span class="nav-title" onclick="go('home')">조밈 시참 설명서</span>
   </div>
+  <button class="snow-btn" id="snowBtn" type="button" onclick="window.toggleSnow&&toggleSnow()" title="눈 효과 끄기" aria-label="눈 효과 끄기" aria-pressed="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sb-flake" d="M12 2L12 22M20.66 7L3.34 17M20.66 17L3.34 7M9 3.6L12 6.6L15 3.6M17.77 5.2L16.68 9.3L20.77 10.4M20.77 13.6L16.68 14.7L17.77 18.8M15 20.4L12 17.4L9 20.4M6.23 18.8L7.32 14.7L3.23 13.6M3.23 10.4L7.32 9.3L6.23 5.2"/><line class="sb-slash" x1="3" y1="3" x2="21" y2="21"/></svg>
+  </button>
   <div class="nav-right">
     <a class="birthday-btn" id="birthdayBtn" href="https://jomeme.kro.kr/1010" target="_blank" rel="noopener noreferrer" title="조밈 생일 편지 보기"><span aria-hidden="true">🎂</span><span>생일 편지 보기</span></a>
     <button class="help-btn show" id="helpBtn" type="button" onclick="startTutorial('choice')" title="도움 받기" aria-label="도움 받기">
@@ -1516,6 +1556,491 @@ html.tv-home.tv-off body::before{opacity:0}
     </button>
   </div>
 </nav>
+<script>
+/* ❄ 크리스마스 눈 효과
+   - 화면 전체에 눈이 내림 (규칙 시트가 열리면 시트 뒤 흐린 배경에서만 내림)
+   - 일부 버튼/카드 위에 폭신한 눈 더미가 쌓여 있음 (다 덮인 것, 반쯤, 모서리만, 없는 것 섞어서)
+   - 내려온 눈송이가 닿으면 눈 위에선 살짝 더 쌓이고, 맨바닥에선 녹아 사라짐
+   - 페이지가 뜨자마자 바로 시작. 로딩 스켈레톤 동안엔 눈 더미도 스켈레톤(회색+반짝임)으로 보였다가 로딩이 끝나면 하얗게 바뀜
+   - 상단 눈송이 버튼으로 켜기/끄기 (선택은 브라우저에 저장) */
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('snowBtn');
+  if (/[?&]adminPreview/.test(location.search)) { if (btn) btn.remove(); return; }
+
+  /* 눈이 쌓일 곳
+     max: 눈 더미 최대 두께(px)
+     piles: 요소 순서대로, 그 요소 위에 놓일 눈 더미 목록 ([]는 눈 없음, 모자라면 처음부터 반복)
+            눈 더미 하나 = [시작, 끝, 두께비율, 가장 두꺼운 위치]  (시작/끝은 너비 비율, 0보다 작거나 1보다 크면 모서리를 덮음)
+     clip: overflow:hidden 카드(위로 삐져나오게 처리) / layer: 부모 카드 안 별도 레이어에 그림(원래 버튼 DOM은 그대로)
+     needBg: 배경이 있는(박스 모양) 버튼일 때만 / room: 위쪽을 잘라내는 스크롤 영역에 여백 추가 */
+  var SPECS = [
+    { sel: '#snowBtn', max: 5, piles: [[[0.1, 0.88, 1, 0.42]]] },
+    { sel: 'nav .nav-right', max: 5.5, piles: [[[0.56, 1.06, 1, 0.66]]] },
+    { sel: '#homeTabs .ht-tab', max: 5.5, room: '.ht-inner', piles: [[], [[-0.06, 0.58, 1, 0.38]], []] },
+    { sel: '#pg-home .tv-box', max: 9, clip: true, piles: [
+        [[-0.04, 0.22, 1, 0.4], [0.93, 1.04, 0.65, 0.55]],
+        [[0.68, 1.04, 1, 0.62]] ] },
+    // 채팅 규칙, 참여 규칙, 참여 안내서 / 야생 배틀로얄, 학교 술래잡기, 도시능력자 / 조밈을 잡아라!, 캐치마인드, 공포 술래잡기
+    { sel: '#pg-home .tv-box .nav-btn, #pg-home .tv-box .game-btn', max: 7, needBg: true, layer: '.tv-box', piles: [
+        [], [[-0.06, 1.06, 1, 0.42]], [[0.68, 1.06, 0.85, 0.66]],
+        [[-0.06, 0.46, 1, 0.34]], [], [[0.46, 1.06, 0.9, 0.62]],
+        [[-0.06, 0.28, 0.8, 0.4]], [], [[-0.05, 0.4, 0.95, 0.4], [0.62, 1.05, 0.75, 0.58]] ] },
+    { sel: '.site-footer .sns-btn', max: 4.5, piles: [[[0.1, 0.88, 1, 0.45]], [], [], [[0.12, 0.9, 0.9, 0.55]], []] }
+  ];
+  var KEY = 'jomim-snow', SVGNS = 'http://www.w3.org/2000/svg', PAD = 4, ROOM = 10, GROW = 1.12;
+  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var on;
+  try { var saved = localStorage.getItem(KEY); on = saved ? saved === 'on' : !reduce; } catch (e) { on = !reduce; }
+
+  // 로딩 스켈레톤용 눈 더미: 눈 모양으로 잘라낸(clip-path: path) 스켈레톤 조각. 지원 안 하는 브라우저는 그냥 흰 눈으로 표시
+  var SKEL = !!(window.CSS && CSS.supports && CSS.supports('clip-path', 'path("M0 0L1 0L0 1Z")'));
+  if (SKEL) root.classList.add('snow-skel');
+
+  var cv = null, cx = null, scv = null, scx = null, sheetWrap = null, drawCtx = null;
+  var W = 0, H = 0, DPR = 1, flakes = [], settled = [], targets = [], mem = new WeakMap(), roomed = [], gid = 0;
+  var raf = 0, last = 0, scanAt = -1e9, running = false, stopT = 0, quick = false, skLive = false, skOff = 0;
+  var spriteTheme = null, spriteWhite = null, spriteKey = '';
+
+  function isLight() { return root.getAttribute('data-theme') === 'light'; }
+  function loading() { return root.classList.contains('sk-loading'); }
+  // 이 스크립트는 상단 바 바로 뒤에서 실행돼서, 아래쪽 화면은 아직 읽는 중일 수 있음
+  function parsing() { return document.readyState === 'loading'; }
+  // 다 읽힌(닫힌) 요소인지: 자신이나 조상 뒤에 이미 다음 노드가 있으면 닫힌 것 → 그 안에 눈을 넣어도 뒤 내용 순서가 안 바뀜
+  function closed(n) { for (; n && n !== document.body && n !== root; n = n.parentNode) if (n.nextSibling) return true; return false; }
+  // 새로고침해도 같은 모양이 나오도록 고정 시드 난수
+  function rng(seed) {
+    return function () {
+      seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function sstep(e) { e = e < 0 ? 0 : (e > 1 ? 1 : e); return e * e * (3 - 2 * e); }
+  // 폭신한 쿠션 모양: 가운데는 평평하게 두껍고 끝은 둥글게 떨어짐
+  function cushion(x, a, b, p) {
+    if (x <= a || x >= b) return 0;
+    var u = (x - a) / (b - a), v = u < p ? u / p : (1 - u) / (1 - p);
+    return Math.pow(Math.max(0, 1 - Math.pow(1 - v, 1.9)), 1 / 1.9);
+  }
+
+  function sprite(rgb) {
+    var S = 64, c = document.createElement('canvas');
+    c.width = c.height = S;
+    var g = c.getContext('2d'), gr = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    gr.addColorStop(0, 'rgba(' + rgb + ',1)');
+    gr.addColorStop(0.4, 'rgba(' + rgb + ',.85)');
+    gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+    g.fillStyle = gr; g.fillRect(0, 0, S, S);
+    return c;
+  }
+  function makeSprites() {
+    spriteKey = isLight() ? 'l' : 'd';
+    if (!spriteWhite) spriteWhite = sprite('255,255,255');
+    spriteTheme = spriteKey === 'l' ? sprite('128,154,190') : spriteWhite;
+  }
+
+  /* ---------- 떨어지는 눈송이 ---------- */
+  function flake(f, init) {
+    f = f || {};
+    var big = Math.random() < 0.05, z = big ? 1 : Math.pow(Math.random(), 1.4);
+    f.z = z;
+    f.r = big ? 2.8 + Math.random() * 2 : 0.7 + z * 2.1;
+    f.vy = big ? 62 + Math.random() * 26 : 16 + z * 46 + Math.random() * 8;
+    f.a = big ? 0.3 + Math.random() * 0.2 : 0.28 + z * 0.62;
+    f.amp = 4 + z * 14; f.fr = 0.45 + Math.random(); f.ph = Math.random() * 6.283;
+    f.bx = Math.random() * (W + 120) - 60;
+    f.y = init ? Math.random() * H : -12 - Math.random() * 60;
+    f.x = f.bx; f.py = f.y;
+    f.land = !big && z > 0.25 && Math.random() < 0.85;
+    return f;
+  }
+  function flakeCount() { return Math.round(Math.max(35, Math.min(130, W * H / 10000))); }
+
+  function resize() {
+    W = window.innerWidth; H = window.innerHeight; DPR = Math.min(2, window.devicePixelRatio || 1);
+    [cv, scv].forEach(function (c) { if (c) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); } });
+    var n = flakeCount();
+    while (flakes.length < n) flakes.push(flake(null, true));
+    if (flakes.length > n) flakes.length = n;
+  }
+
+  function setupCanvas() {
+    if (!cv) {
+      cv = document.createElement('canvas'); cv.id = 'snowFx'; cv.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(cv); cx = cv.getContext('2d');
+    }
+    setupSheet();
+    resize();
+  }
+  // 규칙 시트: 흐린 배경(.rs-backdrop) 바로 위, 시트(.rs-sheet) 아래에 눈 캔버스를 끼움 (시트가 아직 없으면 나중에 다시 시도)
+  function setupSheet() {
+    if (scv) return;
+    sheetWrap = document.getElementById('ruleSheet');
+    if (!sheetWrap || (parsing() && !closed(sheetWrap))) return;
+    scv = document.createElement('canvas'); scv.className = 'snow-sheet-fx'; scv.setAttribute('aria-hidden', 'true');
+    var bd = sheetWrap.querySelector('.rs-backdrop');
+    sheetWrap.insertBefore(scv, bd ? bd.nextSibling : sheetWrap.firstChild);
+    scx = scv.getContext('2d');
+    scv.width = Math.round(W * DPR); scv.height = Math.round(H * DPR);
+  }
+
+  /* ---------- 버튼 위에 쌓인 눈 ---------- */
+  function alphaOf(c) {
+    if (!c || c === 'transparent') return 0;
+    var m = /\/\s*([\d.]+)\s*\)$/.exec(c) || /rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\s*\)/.exec(c);
+    return m ? parseFloat(m[1]) : 1;
+  }
+  function hasBg(el) { return alphaOf(getComputedStyle(el).backgroundColor) > 0.02; }
+  function mark(el, cls) { if (!el.classList.contains(cls)) { el.classList.add(cls); el.setAttribute('data-snow-' + cls, ''); } }
+  function svgEl(tag, attrs) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+  function attach(el, spec, si, idx, instant) {
+    var id = 'snowG' + (++gid);
+    var svg = svgEl('svg', { 'class': instant ? 'snow-cap sc-now' : 'snow-cap', 'aria-hidden': 'true', focusable: 'false' });
+    var grad = svgEl('linearGradient', { id: id, gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: 0, y2: 10 });
+    grad.appendChild(svgEl('stop', { offset: '0', 'stop-color': '#ffffff' }));
+    grad.appendChild(svgEl('stop', { offset: '.42', 'stop-color': '#ffffff' }));
+    grad.appendChild(svgEl('stop', { offset: '.78', 'stop-color': '#e4ecf6' }));
+    grad.appendChild(svgEl('stop', { offset: '1', 'stop-color': '#c3d1e4' }));
+    var defs = svgEl('defs', {}); defs.appendChild(grad); svg.appendChild(defs);
+    var path = svgEl('path', { 'class': 'sc-snow', fill: 'url(#' + id + ')' });
+    svg.appendChild(path);
+    var list = spec.piles || [[[-0.05, 1.05, 1, 0.5]]];
+    var T = { el: el, spec: spec, svg: svg, path: path, grad: grad, piles: list[idx % list.length] || [],
+              seed: (si + 1) * 7919 + idx * 104729 + 17, w: -1, h: -1, n: 0, rect: null, prevTop: null, dirty: true, host: null, lx: null, ly: null, sk: null };
+    if (SKEL && T.piles.length && loading()) {
+      // 로딩 중: 같은 자리에 눈 모양 스켈레톤 조각을 겹쳐 둠 (반짝임은 페이지 스켈레톤과 같은 애니메이션이라 같이 움직임)
+      T.sk = document.createElement('span'); T.sk.className = 'snow-sk'; T.sk.setAttribute('aria-hidden', 'true');
+      T.sk.style.clipPath = 'polygon(0 0,0 0,0 0)';   // 모양을 그리기 전(화면 밖 등)엔 안 보이게
+      skLive = true; skOff = 0;
+    }
+    if (spec.clip) {
+      if (getComputedStyle(el).display === 'block') mark(el, 'snow-bfc');
+      mark(el, 'snow-clip');
+    }
+    if (spec.room) {
+      var rm = el.closest(spec.room);
+      if (rm && roomed.indexOf(rm) < 0) {
+        var rs = getComputedStyle(rm);
+        rm.setAttribute('data-snow-room', rm.style.paddingTop + '|' + rm.style.marginTop);
+        rm.style.paddingTop = ((parseFloat(rs.paddingTop) || 0) + ROOM) + 'px';
+        rm.style.marginTop = ((parseFloat(rs.marginTop) || 0) - ROOM) + 'px';
+        roomed.push(rm);
+      }
+    }
+    if (spec.layer) {
+      var host = el.closest(spec.layer);
+      if (getComputedStyle(host).position === 'static') mark(host, 'snow-pos');
+      var layer = null;
+      for (var c = host.firstElementChild; c; c = c.nextElementSibling) if (c.classList.contains('snow-layer')) layer = c;
+      if (!layer) { layer = document.createElement('div'); layer.className = 'snow-layer'; layer.setAttribute('aria-hidden', 'true'); host.appendChild(layer); }
+      T.host = host; T.layer = layer;
+      if (T.sk) layer.appendChild(T.sk);
+      layer.appendChild(svg);
+    } else {
+      if (getComputedStyle(el).position === 'static') mark(el, 'snow-pos');
+      if (T.sk) el.appendChild(T.sk);
+      el.appendChild(svg);
+    }
+    targets.push(T);
+  }
+
+  function detach(T) {
+    T.svg.remove();
+    if (T.sk) T.sk.remove();
+    var i = targets.indexOf(T); if (i >= 0) targets.splice(i, 1);
+  }
+  function dropSk() {
+    targets.forEach(function (T) { if (T.sk) { T.sk.remove(); T.sk = null; } });
+    Array.prototype.forEach.call(document.querySelectorAll('.snow-sk'), function (e) { e.remove(); });
+    skLive = false;
+  }
+
+  function geom(T) {
+    var el = T.el, cs = getComputedStyle(el), w = el.offsetWidth, h = el.offsetHeight, max = T.spec.max;
+    T.w = w; T.h = h;
+    if (!w) return;
+    var bl = parseFloat(cs.borderLeftWidth) || 0, bt = parseFloat(cs.borderTopWidth) || 0;
+    var rr = cs.borderTopLeftRadius, r = parseFloat(rr) || 0;
+    if (/%/.test(rr)) r = r / 100 * w;
+    r = Math.min(r, h / 2, w / 2);
+    if (r < 0.5) r = 0;
+    if (T.spec.clip) el.style.setProperty('--snow-r', cs.borderBottomLeftRadius);
+
+    var m = mem.get(el);
+    if (!m) {
+      var R0 = rng(T.seed);
+      m = { R: R0, p: [R0() * 6.283, R0() * 6.283], k: [6.283 / (80 + R0() * 70), 6.283 / (30 + R0() * 20)],
+            drips: [], dripEnd: 4 + R0() * 14, g: null, n: 0 };
+      mem.set(el, m);
+    }
+
+    // 윤곽선(왼쪽 모서리 → 윗면 → 오른쪽 모서리)을 따라 2px 간격으로 점을 찍음: [x, y, 바깥방향 nx, ny, 기울기 cos]
+    var P = [], q, a, nA = r ? Math.max(2, Math.ceil(r * Math.PI / 2 / 2)) : 0;
+    function pt(x, y, phi) { P.push([x, y, Math.sin(phi), -Math.cos(phi), Math.cos(phi)]); }
+    for (q = 0; q < nA; q++) { a = -Math.PI / 2 + (Math.PI / 2) * q / nA; pt(r + r * Math.sin(a), r - r * Math.cos(a), a); }
+    if (w - 2 * r < 1) pt(w / 2, 0, 0);
+    else { var nF = Math.ceil((w - 2 * r) / 2); for (q = 0; q <= nF; q++) pt(r + (w - 2 * r) * q / nF, 0, 0); }
+    for (q = 1; q <= nA; q++) { a = (Math.PI / 2) * q / nA; pt(w - r + r * Math.sin(a), r - r * Math.cos(a), a); }
+
+    var n = P.length, sA = new Float32Array(n), t0 = new Float32Array(n), d0 = new Float32Array(n), g = new Float32Array(n), L = 0, i, j;
+    for (i = 1; i < n; i++) { L += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); sA[i] = L; }
+    // 눈이 버튼 윗면을 덮으며 둥글게 흘러내린 자국 위치
+    while (m.dripEnd < L + 30) { m.drips.push({ s: m.dripEnd, sig: 2 + m.R() * 3.4, d: 0.4 + Math.pow(m.R(), 1.6) * 3.2 }); m.dripEnd += 18 + m.R() * 46; }
+    var C60 = 0.5, C74 = Math.cos(74 * Math.PI / 180);
+    for (i = 0; i < n; i++) {
+      var x = P[i][0], u = x / w, c = P[i][4], pr = 0;
+      for (j = 0; j < T.piles.length; j++) { var pl = T.piles[j]; pr = Math.max(pr, pl[2] * cushion(u, pl[0], pl[1], pl[3])); }
+      var gT = sstep((c - C60) / (1 - C60)), gD = sstep((c - C74) / (1 - C74));   // 가파를수록 얇아짐(중력)
+      var und = 1 + 0.11 * Math.sin(x * m.k[0] + m.p[0]) + 0.06 * Math.sin(x * m.k[1] + m.p[1]);
+      t0[i] = max * pr * gT * und;
+      var ds = 0;
+      for (j = 0; j < m.drips.length; j++) { var dp = m.drips[j], kk = (sA[i] - dp.s) / dp.sig; if (kk > -4 && kk < 4) ds += dp.d * Math.exp(-kk * kk); }
+      d0[i] = (1.2 + ds * sstep((pr - 0.4) / 0.4)) * Math.pow(pr, 0.6) * gD;
+      g[i] = 1;
+      if (m.g && m.n > 1) { var tt = i / (n - 1) * (m.n - 1), ia = Math.min(m.n - 1, Math.floor(tt)); g[i] = m.g[ia] + (m.g[Math.min(m.n - 1, ia + 1)] - m.g[ia]) * (tt - ia); }
+    }
+    m.g = g; m.n = n;
+    // x좌표 → 가장 가까운 윤곽선 점 (눈송이가 닿는 위치 찾기용)
+    var xi = new Int32Array(Math.ceil(w) + 1), cur = 0;
+    for (var X = 0; X <= Math.ceil(w); X++) {
+      while (cur < n - 1 && Math.abs(P[cur + 1][0] - X) <= Math.abs(P[cur][0] - X)) cur++;
+      xi[X] = cur;
+    }
+    T.P = P; T.n = n; T.t0 = t0; T.d0 = d0; T.g = g; T.xi = xi; T.r = r;
+    T.Y0 = max * GROW + PAD + 3; T.bl = bl; T.bt = bt;
+    var sw = w + PAD * 2, sh = T.Y0 + r + 10;
+    T.svg.setAttribute('width', sw); T.svg.setAttribute('height', sh);
+    T.svg.setAttribute('viewBox', '0 0 ' + sw + ' ' + sh);
+    T.svg.style.width = sw + 'px'; T.svg.style.height = sh + 'px';   // 버튼 안 svg 크기가 CSS에 덮이지 않게
+    if (T.sk) { T.sk.style.width = sw + 'px'; T.sk.style.height = sh + 'px'; }
+    T.grad.setAttribute('y1', (T.Y0 - max).toFixed(1));
+    T.grad.setAttribute('y2', (T.Y0 + 4 + r * 0.25).toFixed(1));
+    if (!T.host) {
+      T.svg.style.left = (-bl - PAD) + 'px'; T.svg.style.top = (-bt - T.Y0) + 'px';
+      if (T.sk) { T.sk.style.left = T.svg.style.left; T.sk.style.top = T.svg.style.top; }
+    }
+    T.lx = T.ly = null;
+    T.dirty = true;
+  }
+
+  function thick(T, i) { return T.t0[i] * T.g[i]; }
+  function surf(T, i) { return T.P[i][1] + T.P[i][3] * thick(T, i); }   // 눈 윗면의 y (요소 기준)
+
+  function paint(T) {
+    // 눈 더미마다 매끈한 곡선으로 닫힌 모양: 윗면(바깥으로 두께만큼) + 아랫면(버튼 위를 덮은 부분)
+    var d = '', Y0 = T.Y0, top = [], bot = [];
+    function S2(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+    function flush() {
+      if (top.length > 2) {
+        var all = top.concat(bot.reverse());
+        d += 'M' + S2(all[0]);
+        for (var k = 1; k < all.length - 1; k++) d += 'Q' + S2(all[k]) + ' ' + S2([(all[k][0] + all[k + 1][0]) / 2, (all[k][1] + all[k + 1][1]) / 2]);
+        d += 'L' + S2(all[all.length - 1]) + 'Z';
+      }
+      top = []; bot = [];
+    }
+    for (var i = 0; i < T.n; i++) {
+      var p = T.P[i], t = thick(T, i), dd = T.d0[i];
+      if (t + dd < 0.15) { flush(); continue; }
+      top.push([p[0] + p[2] * t + PAD, p[1] + p[3] * t + Y0]);
+      bot.push([p[0] - p[2] * dd + PAD, p[1] - p[3] * dd + Y0]);
+    }
+    flush();
+    T.path.setAttribute('d', d);
+    if (T.sk) T.sk.style.clipPath = d ? 'path("' + d + '")' : 'polygon(0 0,0 0,0 0)';
+  }
+
+  function land(T, i, fl) {
+    var grew = false;
+    for (var j = Math.max(0, i - 3); j <= Math.min(T.n - 1, i + 3); j++) {
+      if (T.t0[j] < 0.3) continue;                    // 맨바닥에 닿은 건 그냥 녹음
+      var k = (j - i) / 1.8, add = 0.03 * Math.exp(-k * k);
+      if (T.g[j] < GROW) { T.g[j] = Math.min(GROW, T.g[j] + add); grew = true; }
+    }
+    if (grew) T.dirty = true;
+    var p = T.P[i], t = thick(T, i);
+    settled.push({ T: T, rx: p[0] + p[2] * t, ry: surf(T, i) - fl.r * 0.3, r: fl.r, a: fl.a, life: 1 });
+  }
+
+  function onTop(T, x, y) {
+    var e = document.elementFromPoint(x, y);
+    return !!e && (e === T.el || T.el.contains(e));
+  }
+
+  function scan() {
+    for (var k = targets.length - 1; k >= 0; k--) {
+      var T = targets[k];
+      if (!T.el.isConnected || (T.spec.needBg && T.el.offsetWidth && !hasBg(T.el))) { detach(T); continue; }
+      var parent = T.host ? T.layer : T.el;
+      if (T.host && !T.layer.isConnected) { detach(T); continue; }
+      if (T.svg.parentNode !== parent) { if (T.sk) parent.appendChild(T.sk); parent.appendChild(T.svg); T.w = -1; }
+    }
+    if (!scv) setupSheet();
+    var instant = quick || loading(), mid = parsing();
+    SPECS.forEach(function (spec, si) {
+      Array.prototype.forEach.call(document.querySelectorAll(spec.sel), function (el, idx) {
+        for (var k = 0; k < targets.length; k++) if (targets[k].el === el) return;
+        if (mid && !closed(spec.layer ? el.closest(spec.layer) : el)) return;   // 아직 읽는 중인 요소는 다음 프레임에
+        if (!el.getClientRects().length) return;
+        if (spec.needBg && !hasBg(el)) return;
+        attach(el, spec, si, idx, instant);
+      });
+    });
+  }
+
+  function cleanup() {
+    targets.forEach(function (T) { T.svg.remove(); if (T.sk) T.sk.remove(); });
+    targets = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.snow-layer, .snow-sk'), function (e) { e.remove(); });
+    skLive = false;
+    ['snow-pos', 'snow-clip', 'snow-bfc'].forEach(function (cls) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-snow-' + cls + ']'), function (e) {
+        e.classList.remove(cls); e.removeAttribute('data-snow-' + cls);
+        if (cls === 'snow-clip') e.style.removeProperty('--snow-r');
+      });
+    });
+    roomed.forEach(function (rm) {
+      var v = (rm.getAttribute('data-snow-room') || '|').split('|');
+      rm.style.paddingTop = v[0]; rm.style.marginTop = v[1]; rm.removeAttribute('data-snow-room');
+    });
+    roomed = [];
+  }
+
+  /* ---------- 애니메이션 ---------- */
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016, t = now / 1000;
+    last = now;
+    if (now - scanAt > 700 || parsing()) { scanAt = now; scan(); }   // 페이지를 읽는 동안엔 매 프레임 확인 → 버튼이 그려지는 프레임에 눈도 같이
+    if ((isLight() ? 'l' : 'd') !== spriteKey) makeSprites();
+    var ld = loading();
+    // 로딩이 끝나면 스켈레톤 조각은 CSS로 사라지며 흰 눈으로 바뀜 → 다 바뀐 뒤 조각 제거
+    if (skLive) { if (ld) skOff = 0; else if (!skOff) skOff = now; else if (now - skOff > 700) dropSk(); }
+
+    var vis = [], i, k, T;
+    for (k = 0; k < targets.length; k++) {
+      T = targets[k];
+      if (T.el.offsetWidth !== T.w || T.el.offsetHeight !== T.h) geom(T);
+    }
+    for (k = 0; k < targets.length; k++) {
+      T = targets[k]; T.inView = false;
+      if (!T.w) { T.prevTop = null; T.rect = null; continue; }
+      var rc = T.el.getBoundingClientRect();
+      T.rect = rc.width ? rc : null;
+      if (T.rect && T.host) { T.hrect = T.host.getBoundingClientRect(); T.hcl = T.host.clientLeft; T.hct = T.host.clientTop; }   // 화면 밖이어도 자리는 계속 맞춰 둠
+      if (!T.rect || rc.bottom < -30 || rc.top > H + 30) { T.prevTop = null; continue; }
+      T.inView = true;
+      vis.push(T);
+    }
+
+    var open = !!(sheetWrap && scx && sheetWrap.classList.contains('open'));
+    var C = open ? scx : cx;
+    if (drawCtx !== C) {
+      if (drawCtx) { drawCtx.setTransform(1, 0, 0, 1, 0, 0); drawCtx.clearRect(0, 0, drawCtx.canvas.width, drawCtx.canvas.height); }
+      drawCtx = C;
+    }
+
+    var wind = Math.sin(t * 0.09) * 10 + Math.sin(t * 0.031 + 2) * 7;
+    for (i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.bx += wind * (0.35 + 0.65 * f.z) * dt;
+      f.py = f.y; f.y += f.vy * dt;
+      f.x = f.bx + Math.sin(t * f.fr + f.ph) * f.amp;
+      if (f.y > H + 12 || f.x < -70 || f.x > W + 70) { flake(f, false); continue; }
+      if (!f.land || open || ld) continue;                       // 로딩 스켈레톤 중엔 쌓이지 않음
+      for (k = 0; k < vis.length; k++) {
+        T = vis[k];
+        var r2 = T.rect, lx = f.x - r2.left;
+        if (lx < 0 || lx > T.w || T.prevTop === null) continue;
+        if (Math.abs(r2.top - T.prevTop) > 3) continue;           // 스크롤 중엔 쌓이지 않음
+        var ci = T.xi[Math.round(lx)];
+        if (T.P[ci][4] < 0.5) continue;                            // 너무 가파른 모서리엔 안 닿음
+        var sy = surf(T, ci);
+        if (f.py <= T.prevTop + sy && f.y >= r2.top + sy) {
+          if (onTop(T, f.x, r2.top + T.P[ci][1] + 3)) { land(T, ci, f); flake(f, false); break; }
+        }
+      }
+    }
+
+    C.setTransform(DPR, 0, 0, DPR, 0, 0);
+    C.clearRect(0, 0, W, H);
+    var spr = open ? spriteWhite : spriteTheme;
+    for (i = 0; i < flakes.length; i++) {
+      var gfl = flakes[i], s = gfl.r * 4.2;
+      C.globalAlpha = gfl.a;
+      C.drawImage(spr, gfl.x - s / 2, gfl.y - s / 2, s, s);
+    }
+    for (i = settled.length - 1; i >= 0; i--) {
+      var st = settled[i];
+      st.life -= dt / 1.4;
+      if (st.life <= 0 || vis.indexOf(st.T) < 0) { settled.splice(i, 1); continue; }
+      if (open) continue;
+      var ss = st.r * 4.2;
+      C.globalAlpha = st.a * st.life;
+      C.drawImage(spr, st.T.rect.left + st.rx - ss / 2, st.T.rect.top + st.ry - ss / 2, ss, ss);
+    }
+    C.globalAlpha = 1;
+
+    // DOM 쓰기는 마지막에 몰아서
+    for (k = 0; k < targets.length; k++) {
+      T = targets[k];
+      if (!T.rect) continue;
+      if (T.inView) T.prevTop = T.rect.top;
+      if (T.host) {
+        var hx = T.rect.left - T.hrect.left - T.hcl - PAD, hy = T.rect.top - T.hrect.top - T.hct - T.Y0;
+        if (T.lx === null || Math.abs(hx - T.lx) > 0.2 || Math.abs(hy - T.ly) > 0.2) {
+          T.svg.style.left = hx.toFixed(1) + 'px'; T.svg.style.top = hy.toFixed(1) + 'px'; T.lx = hx; T.ly = hy;
+          if (T.sk) { T.sk.style.left = T.svg.style.left; T.sk.style.top = T.svg.style.top; }
+        }
+      }
+      if (T.dirty) { paint(T); T.dirty = false; }
+    }
+  }
+
+  // instant: 페이지 처음 열 때 — 페이드 없이 그 자리에서 바로 눈이 보이게 (첫 프레임도 즉시 그림)
+  function start(instant) {
+    clearTimeout(stopT);
+    if (instant) root.classList.add('snow-on');
+    makeSprites();
+    setupCanvas();
+    if (!instant) requestAnimationFrame(function () { if (on) root.classList.add('snow-on'); });
+    quick = !!instant; scanAt = -1e9;
+    if (!running) { running = true; last = 0; frame(performance.now()); }
+    else scan();
+    quick = false;
+  }
+  function stop() {
+    root.classList.remove('snow-on');
+    clearTimeout(stopT);
+    stopT = setTimeout(function () {
+      cancelAnimationFrame(raf); running = false;
+      cleanup(); settled = []; drawCtx = null;
+      [cx, scx].forEach(function (c) { if (c) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); } });
+    }, 900);
+  }
+
+  function syncBtn() {
+    if (!btn) return;
+    var label = on ? '눈 효과 끄기' : '눈 효과 켜기';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.title = label; btn.setAttribute('aria-label', label);
+  }
+  window.toggleSnow = function () {
+    on = !on;
+    try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {}
+    syncBtn();
+    if (on) start(); else stop();
+  };
+  syncBtn();
+
+  window.addEventListener('resize', function () { if (cv) resize(); });
+  // 로딩을 기다리지 않고 바로 시작
+  if (on) start(true);
+})();
+</script>
 
 <div class="tab-bar" id="tabBar">
     <button class="tab-item tab-home" onclick="go('home')">
